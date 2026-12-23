@@ -1,6 +1,6 @@
 <div align="center">
 <img alt="logo" src="https://github.com/user-attachments/assets/09fa609c-22fd-4076-9849-dbd9800f8c03" />
-    
+
 # MCP.zig
 
 <a href="https://muhammad-fiaz.github.io/mcp.zig/"><img src="https://img.shields.io/badge/docs-muhammad--fiaz.github.io-blue" alt="Documentation"></a>
@@ -14,9 +14,8 @@
 <a href="https://github.com/muhammad-fiaz/mcp.zig/actions/workflows/deploy-docs.yml"><img src="https://github.com/muhammad-fiaz/mcp.zig/actions/workflows/deploy-docs.yml/badge.svg" alt="Docs"></a>
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/mcp.zig/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/mcp.zig?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/github.com/muhammad-fiaz/mcp.zig/"><img src="https://hits.sh/github.com/muhammad-fiaz/mcp.zig.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 <p><em>A Model Context Protocol (MCP) library for the Zig ecosystem.</em></p>
 
@@ -123,22 +122,22 @@ zig fetch --save git+https://github.com/muhammad-fiaz/mcp.zig.git
 
 ```zig
 .{
-    .name = .my_project,
-    .version = "0.1.0",
-    .fingerprint = 0x1234567890abcdef,
-    .dependencies = .{
-        // Stable release:
-        .mcp = .{
-            .url = "https://github.com/muhammad-fiaz/mcp.zig/archive/refs/tags/0.0.9.tar.gz",
-            .hash = "...", // generated automatically by zig fetch --save
-        },
-        // Or nightly development:
-        // .mcp = .{
-        //     .url = "git+https://github.com/muhammad-fiaz/mcp.zig.git",
-        //     .hash = "...",
-        // },
-    },
-    .paths = .{ "" },
+ .name = .my_project,
+ .version = "0.1.0",
+ .fingerprint = 0x1234567890abcdef,
+ .dependencies = .{
+ // Stable release:
+ .mcp = .{
+ .url = "https://github.com/muhammad-fiaz/mcp.zig/archive/refs/tags/0.0.9.tar.gz",
+ .hash = "...", // generated automatically by zig fetch --save
+ },
+ // Or nightly development:
+ // .mcp = .{
+ // .url = "git+https://github.com/muhammad-fiaz/mcp.zig.git",
+ // .hash = "...",
+ // },
+ },
+ .paths = .{ "" },
 }
 ```
 
@@ -148,8 +147,8 @@ Wire the module into your executable or library:
 
 ```zig
 const mcp_dep = b.dependency("mcp", .{
-    .target = target,
-    .optimize = optimize,
+ .target = target,
+ .optimize = optimize,
 });
 exe.root_module.addImport("mcp", mcp_dep.module("mcp"));
 ```
@@ -167,42 +166,42 @@ const std = @import("std");
 const mcp = @import("mcp");
 
 pub fn main(init: std.process.Init) void {
-    run(init.io, init.gpa) catch |err| {
-        mcp.reportError(err);
-    };
+ run(init.io, init.gpa) catch |err| {
+ mcp.reportError(err);
+ };
 }
 
 fn run(io: std.Io, allocator: std.mem.Allocator) !void {
-    // Create server
-    var server: mcp.Server = .init(allocator, .{
-        .name = "my-server",
-        .version = "1.0.0",
-    });
-    defer server.deinit();
+ // Create server
+ var server: mcp.Server = .init(allocator, .{
+ .name = "my-server",
+ .version = "1.0.0",
+ });
+ defer server.deinit();
 
-    // Add a tool
-    try server.addTool(.{
-        .name = "greet",
-        .description = "Greet a user",
-        .handler = greetHandler,
-    });
+ // Add a tool
+ try server.addTool(.{
+ .name = "greet",
+ .description = "Greet a user",
+ .handler = greetHandler,
+ });
 
-    // Run with STDIO transport
-    try server.run(io, allocator, .stdio);
+ // Run with STDIO transport
+ try server.run(io, allocator, .stdio);
 
-    // Or serve Streamable HTTP on POST /mcp:
-    // try server.run(io, allocator, .{ .http = .{ .host = "127.0.0.1", .port = 8080 } });
+ // Or serve Streamable HTTP on POST /mcp:
+ // try server.run(io, allocator, .{ .http = .{ .host = "127.0.0.1", .port = 8080 } });
 }
 
 fn greetHandler(
-    _: ?*anyopaque,
-    _: std.Io,
-    allocator: std.mem.Allocator,
-    args: ?std.json.Value,
+ _: ?*anyopaque,
+ _: std.Io,
+ allocator: std.mem.Allocator,
+ args: ?std.json.Value,
 ) mcp.tools.ToolError!mcp.tools.ToolResult {
-    const name = mcp.tools.getString(args, "name") orelse "World";
-    const message = try std.fmt.allocPrint(allocator, "Hello, {s}!", .{name});
-    return mcp.tools.textResult(allocator, message);
+ const name = mcp.tools.getString(args, "name") orelse "World";
+ const message = try std.fmt.allocPrint(allocator, "Hello, {s}!", .{name});
+ return mcp.tools.textResult(allocator, message);
 }
 ```
 
@@ -213,31 +212,31 @@ const std = @import("std");
 const mcp = @import("mcp");
 
 pub fn main(init: std.process.Init) void {
-    run(init.io, init.gpa) catch |err| {
-        mcp.reportError(err);
-    };
+ run(init.io, init.gpa) catch |err| {
+ mcp.reportError(err);
+ };
 }
 
 fn run(io: std.Io, allocator: std.mem.Allocator) !void {
-    var client: mcp.Client = .init(io, allocator, .{
-        .name = "my-client",
-        .version = "1.0.0",
-    });
-    defer client.deinit();
+ var client: mcp.Client = .init(io, allocator, .{
+ .name = "my-client",
+ .version = "1.0.0",
+ });
+ defer client.deinit();
 
-    // Declare client capabilities before the first request
-    client.enableSampling();     // Deprecated in 2026-07-28, still supported
-    client.enableRoots();        // Deprecated in 2026-07-28, presence-only
-    client.enableElicitation();  // Form and URL elicitation
-    try client.enableTasks();
+ // Declare client capabilities before the first request
+ client.enableSampling(); // Deprecated in 2026-07-28, still supported
+ client.enableRoots(); // Deprecated in 2026-07-28, presence-only
+ client.enableElicitation(); // Form and URL elicitation
+ try client.enableTasks();
 
-    // Connect to a server
-    try client.connectStdio("my-server-binary", &.{});
+ // Connect to a server
+ try client.connectStdio("my-server-binary", &.{});
 
-    // server/discover is the entry point in 2026-07-28; there is no
-    // initialize handshake and no session id
-    try client.discover();
-    try client.listTools();
+ // server/discover is the entry point in 2026-07-28; there is no
+ // initialize handshake and no session id
+ try client.discover();
+ try client.listTools();
 }
 ```
 
@@ -246,9 +245,9 @@ return `!void`: they write the request to the transport and do **not** hand back
 a request id. Results arrive as separate messages.
 
 - `handleMessage(payload)` takes one raw JSON-RPC message, resolves the matching
-  pending request, and stores its final result.
+ pending request, and stores its final result.
 - `takeResult(id)` returns the owned raw JSON of that result, which the caller
-  must `free`, or `null` while the request is still outstanding.
+ must `free`, or `null` while the request is still outstanding.
 
 `callToolResolved`, `readResourceResolved`, and `getPromptResolved` are the
 request helpers that return the id (`!i64`), because they drive MRTR rounds
@@ -257,40 +256,40 @@ tool as a task; like `callTool` it returns `!void`.
 
 ```zig
 const Resolver = struct {
-    fn resolve(
-        _: *anyopaque,
-        allocator: std.mem.Allocator,
-        key: []const u8,
-        _: std.json.Value,
-    ) anyerror!std.json.Value {
-        var answer: std.json.ObjectMap = .empty;
-        try answer.put(allocator, key, .{ .string = "accept" });
-        return .{ .object = answer };
-    }
+ fn resolve(
+ _: *anyopaque,
+ allocator: std.mem.Allocator,
+ key: []const u8,
+ _: std.json.Value,
+ ) anyerror!std.json.Value {
+ var answer: std.json.ObjectMap = .empty;
+ try answer.put(allocator, key, .{ .string = "accept" });
+ return .{ .object = answer };
+ }
 };
 
 fn call(io: std.Io, allocator: std.mem.Allocator) !void {
-    var client: mcp.Client = .init(io, allocator, .{ .name = "my-client", .version = "1.0.0" });
-    defer client.deinit();
+ var client: mcp.Client = .init(io, allocator, .{ .name = "my-client", .version = "1.0.0" });
+ defer client.deinit();
 
-    try client.connectStdio("my-server-binary", &.{});
+ try client.connectStdio("my-server-binary", &.{});
 
-    const id = try client.callToolResolved("greet", null, .{
-        .ctx = undefined,
-        .resolve = Resolver.resolve,
-    });
+ const id = try client.callToolResolved("greet", null, .{
+ .ctx = undefined,
+ .resolve = Resolver.resolve,
+ });
 
-    // Pump every message the transport delivers
-    const t = client.transport orelse return error.NotConnected;
-    if (try t.receive(io, allocator)) |message| {
-        defer allocator.free(message);
-        try client.handleMessage(message);
-    }
+ // Pump every message the transport delivers
+ const t = client.transport orelse return error.NotConnected;
+ if (try t.receive(io, allocator)) |message| {
+ defer allocator.free(message);
+ try client.handleMessage(message);
+ }
 
-    if (client.takeResult(id)) |raw| {
-        defer allocator.free(raw);
-        // raw is the JSON text of the result
-    }
+ if (client.takeResult(id)) |raw| {
+ defer allocator.free(raw);
+ // raw is the JSON text of the result
+ }
 }
 ```
 
@@ -355,10 +354,10 @@ src/
 │   ├── roots.zig        # Roots support (deprecated)
 │   └── sampling.zig     # Sampling support (deprecated)
 └── utils/
-    ├── mod.zig          # Utility module index
-    ├── logging.zig      # Logging helpers
-    ├── middleware.zig   # Rate limiting, batching, validation
-    └── progress.zig     # Progress reporting
+ ├── mod.zig # Utility module index
+ ├── logging.zig # Logging helpers
+ ├── middleware.zig # Rate limiting, batching, validation
+ └── progress.zig # Progress reporting
 ```
 
 ## Server Features
@@ -371,9 +370,9 @@ Tools are functions that an AI application can invoke. A handler receives
 
 ```zig
 try server.addTool(.{
-    .name = "search_files",
-    .description = "Search for files matching a pattern",
-    .handler = searchHandler,
+ .name = "search_files",
+ .description = "Search for files matching a pattern",
+ .handler = searchHandler,
 });
 ```
 
@@ -383,11 +382,11 @@ fallible, so a builder chain never needs `try` on `build()`:
 ```zig
 var builder: mcp.ToolBuilder = .init("search_files");
 const tool = builder
-    .description("Search for files matching a pattern")
-    .inputSchema(schema)
-    .readOnly()
-    .handler(searchHandler)
-    .build();
+ .description("Search for files matching a pattern")
+ .inputSchema(schema)
+ .readOnly()
+ .handler(searchHandler)
+ .build();
 
 try server.addTool(tool);
 ```
@@ -405,10 +404,10 @@ Resources expose read-only data. A handler receives
 
 ```zig
 try server.addResource(.{
-    .uri = "file:///docs/readme.md",
-    .name = "README",
-    .mimeType = "text/markdown",
-    .handler = readFileHandler,
+ .uri = "file:///docs/readme.md",
+ .name = "README",
+ .mimeType = "text/markdown",
+ .handler = readFileHandler,
 });
 ```
 
@@ -422,12 +421,12 @@ Prompts are reusable message templates. A handler receives
 
 ```zig
 try server.addPrompt(.{
-    .name = "summarize",
-    .description = "Summarize a document",
-    .arguments = &.{
-        .{ .name = "document", .required = true },
-    },
-    .handler = summarizeHandler,
+ .name = "summarize",
+ .description = "Summarize a document",
+ .arguments = &.{
+ .{ .name = "document", .required = true },
+ },
+ .handler = summarizeHandler,
 });
 ```
 
@@ -440,10 +439,10 @@ The tasks extension (`io.modelcontextprotocol/tasks`) is opt-in on both sides.
 ```zig
 var builder: mcp.ToolBuilder = .init("reindex");
 const tool = builder
-    .description("Rebuild the search index")
-    .taskSupport("optional")
-    .handler(reindexHandler)
-    .build();
+ .description("Rebuild the search index")
+ .taskSupport("optional")
+ .handler(reindexHandler)
+ .build();
 
 try server.enableTasks();
 try server.addTool(tool);
@@ -569,16 +568,16 @@ Roots, Sampling, and Logging are deprecated in `2026-07-28` but remain in the
 specification, and mcp.zig implements them:
 
 - **Roots** and **Sampling** are reachable through Multi Round-Trip Requests:
-  the MRTR schema still defines `ListRootsRequest` and `CreateMessageRequest`
-  as valid `inputRequests` entries, and a handler that returns
-  `error.InputRequired` turns into such a request.
+ the MRTR schema still defines `ListRootsRequest` and `CreateMessageRequest`
+ as valid `inputRequests` entries, and a handler that returns
+ `error.InputRequired` turns into such a request.
 - **Logging** is per-request. A client opts in with
-  `_meta.io.modelcontextprotocol/logLevel`, and `Server.sendLogMessage` emits
-  `notifications/message` only for requests that supplied the field.
-  `logging/setLevel` is not implemented.
+ `_meta.io.modelcontextprotocol/logLevel`, and `Server.sendLogMessage` emits
+ `notifications/message` only for requests that supplied the field.
+ `logging/setLevel` is not implemented.
 - Roots is presence-only (`roots?: {}`). There is no `listChanged` flag and no
-  `notifyRootsChanged` on the client; the server ignores
-  `notifications/roots/list_changed`.
+ `notifyRootsChanged` on the client; the server ignores
+ `notifications/roots/list_changed`.
 
 Prefer tool parameters, resource URIs, and `stderr` for new work.
 
@@ -587,13 +586,6 @@ Prefer tool parameters, resource URIs, and `stderr` for new work.
 Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md)
 and the [Contributing guide](https://muhammad-fiaz.github.io/mcp.zig/contributing).
 For security vulnerabilities, see [SECURITY.md](SECURITY.md).
-
-## Support
-
-If you find this project helpful, consider supporting its development:
-
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=for-the-badge&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub_Sponsors-GitHub-pink?style=for-the-badge&logo=github" alt="GitHub Sponsors"></a>
 
 ## License
 
@@ -605,3 +597,7 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 - [Official MCP Documentation](https://modelcontextprotocol.io/docs/getting-started/intro)
 - [MCP Specification](https://spec.modelcontextprotocol.io)
 - [MCP GitHub](https://github.com/modelcontextprotocol)
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).

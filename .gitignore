@@ -4,7 +4,6 @@ zig-cache/
 .zig-cache/
 
 # IDE
-.vscode/
 .idea/
 
 # OS
@@ -16,3 +15,5 @@ docs/node_modules/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
 zig-pkg/
+config.bat
+node_modules
